@@ -61,6 +61,10 @@ RUN mkdir -p /home/steam/steamcmd && \
 # Update SteamCMD first (required before downloading apps)
 RUN /home/steam/steamcmd/steamcmd.sh +quit
 
+# Cache-bust: CI passes a unique value per run so the SteamCMD layers below
+# always re-download the latest CS:S/TF2 builds instead of reusing cached layers
+ARG STEAM_CACHE_BUST=0
+
 # Install Counter-Strike: Source Dedicated Server
 # App ID 232330 = CS:S Dedicated Server
 # Retry up to 3 times as SteamCMD can be flaky

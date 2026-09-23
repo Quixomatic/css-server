@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+### Changes
+- Rebuild with latest CS:S dedicated server files from Steam
+- CI cache-bust (`STEAM_CACHE_BUST` build arg) so every release re-downloads CS:S/TF2 game files instead of reusing cached layers
+
+---
+
 ## 1.0.1
 
 ### Changes

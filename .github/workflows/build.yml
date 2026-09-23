@@ -75,6 +75,7 @@ jobs:
           build-args: |
             METAMOD_VERSION=1.12
             SOURCEMOD_VERSION=1.12
+            STEAM_CACHE_BUST=${{ github.run_id }}
 
       - name: Run tests (on PR)
         if: github.event_name == 'pull_request'
