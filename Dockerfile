@@ -128,7 +128,8 @@ RUN echo "Installing SourceMod ${SOURCEMOD_VERSION} (64-bit)..." && \
 
 # Install SM-RIPExt (REST in Pawn) - HTTP/JSON extension for SourceMod
 RUN echo "Installing SM-RIPExt..." && \
-    RIPEXT_VERSION=$(curl -sL https://api.github.com/repos/ErikMinekus/sm-ripext/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+') && \
+    RIPEXT_VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' --retry 3 https://github.com/ErikMinekus/sm-ripext/releases/latest | sed 's#.*/tag/##') && \
+    [ -n "$RIPEXT_VERSION" ] && \
     wget -q "https://github.com/ErikMinekus/sm-ripext/releases/download/${RIPEXT_VERSION}/sm-ripext-${RIPEXT_VERSION}-linux.zip" -O /tmp/ripext.zip && \
     unzip -qo /tmp/ripext.zip -d /home/steam/css/cstrike && \
     rm /tmp/ripext.zip && \

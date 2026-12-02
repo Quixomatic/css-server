@@ -89,7 +89,8 @@ version_gt() {
 
 latest_sm_file()  { curl -fsSL "https://sm.alliedmods.net/smdrop/${SM_BRANCH}/sourcemod-latest-linux"; }
 latest_mm_file()  { curl -fsSL "https://mms.alliedmods.net/mmsdrop/${MM_BRANCH}/mmsource-latest-linux"; }
-latest_gh_tag()   { curl -fsSL "https://api.github.com/repos/$1/releases/latest" | grep -oP '"tag_name":\s*"\K[^"]+' | head -1; }
+# Resolve via the /releases/latest redirect (no GitHub API rate limit)
+latest_gh_tag()   { curl -fsSLI -o /dev/null -w '%{url_effective}' --retry 3 "https://github.com/$1/releases/latest" | grep -o '/tag/.*' | sed 's#^/tag/##'; }
 
 # "sourcemod-1.12.0-git7264-linux.tar.gz" -> 7264
 file_build() { echo "$1" | grep -oE 'git[0-9]+' | grep -oE '[0-9]+'; }

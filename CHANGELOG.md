@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+### Fixes
+- Image build: resolve the latest SM-RIPExt release via GitHub's `/releases/latest` redirect instead of the rate-limited GitHub API (the 1.1.0 build failed on this)
+- `css-update`: same redirect-based lookup for SM-RIPExt and Soccer Mod releases
+
+---
+
 ## 1.1.0
 
 ### Features
