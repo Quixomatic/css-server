@@ -132,6 +132,7 @@ RUN echo "Installing SM-RIPExt..." && \
     wget -q "https://github.com/ErikMinekus/sm-ripext/releases/download/${RIPEXT_VERSION}/sm-ripext-${RIPEXT_VERSION}-linux.zip" -O /tmp/ripext.zip && \
     unzip -qo /tmp/ripext.zip -d /home/steam/css/cstrike && \
     rm /tmp/ripext.zip && \
+    echo "${RIPEXT_VERSION}" > /home/steam/css/cstrike/addons/sourcemod/extensions/.ripext_version && \
     echo "SM-RIPExt installed: ${RIPEXT_VERSION}"
 
 # Create MetaMod VDF loader (64-bit path for CS:S Feb 2025 update)
@@ -155,6 +156,9 @@ RUN mkdir -p /home/steam/css-defaults && \
 # Copy entrypoint script
 COPY --chown=steam:steam scripts/entrypoint.sh /home/steam/entrypoint.sh
 RUN chmod +x /home/steam/entrypoint.sh
+
+# In-place updater for SourceMod/MetaMod/SM-RIPExt/Soccer Mod (run `css-update help`)
+COPY --chmod=755 scripts/css-update.sh /usr/local/bin/css-update
 
 # Copy test script
 COPY --chown=steam:steam tests/ /home/steam/tests/

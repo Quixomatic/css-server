@@ -56,6 +56,7 @@ All settings can be configured via environment variables in `.env` or `compose.y
 | `CSS_TICKRATE` | 66 | Server tickrate |
 | `CSS_BOT_QUOTA` | 0 | Number of bots |
 | `STEAM_GSLT` | (empty) | Required for public servers |
+| `CSS_SYNC_ADDONS` | 1 | Refresh MetaMod/SourceMod binaries, extensions and gamedata from the image on every start (set `0` to disable) |
 
 See `.env.example` for all options.
 
@@ -125,6 +126,27 @@ sudo chmod -R 755 /path/to/your/stack/
 | `materials/` | No | Textures, sprays |
 | `models/` | No | Player/weapon models |
 | `logs/` | Yes | Server logs |
+
+## Updating In Place
+
+Open a shell in the running container (Dockge: container > **>_ bash**, or `docker exec -it <container> bash`) and use `css-update`:
+
+```bash
+css-update status              # installed vs latest vs image versions
+css-update all                 # SourceMod + MetaMod + SM-RIPExt + Soccer Mod
+css-update sourcemod           # latest SourceMod (binaries, extensions, gamedata)
+css-update metamod             # latest MetaMod:Source
+css-update ripext              # latest SM-RIPExt
+css-update soccermod           # latest Soccer Mod release (or: css-update soccermod v1.5.27)
+css-update soccermod --maps --skins   # also pull the release's maps / skins
+```
+
+Add `--force` to reinstall even when already up to date.
+
+- Only engine files are replaced. Your plugins, configs, data and any extensions you added are left alone.
+- Soccer Mod: the plugin and its materials/models/sounds are updated. New `cfg/sm_soccermod` files are added, but existing ones are never overwritten. The previous plugin is kept as `soccer_mod.smx.bak`.
+- MetaMod/SourceMod/extension updates need a container restart. A Soccer Mod update loads on the next map change.
+- At startup the container also copies engine files from the image, but **only if the image's build is newer** than what's installed, so in-place updates aren't rolled back. Set `CSS_SYNC_ADDONS=0` to turn this off.
 
 ## Adding Admins
 

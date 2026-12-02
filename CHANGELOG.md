@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+### Features
+- **`css-update` tool**: update SourceMod, MetaMod, SM-RIPExt and Soccer Mod in place from the container shell (`css-update status`, `css-update all`, `css-update soccermod [vX.Y.Z] --maps --skins`). Only engine files and Soccer Mod plugin/assets are replaced; configs, plugins, data and custom extensions are kept
+- **Engine file sync on startup**: a mounted `addons/` volume now gets the image's newer MetaMod/SourceMod/RIPExt binaries, extensions and gamedata automatically. It never downgrades files updated with `css-update`. Disable with `CSS_SYNC_ADDONS=0`
+
+### Changes
+- Rebuilt with the latest SourceMod 1.12 (git7264), MetaMod 1.12 (git1231) and CS:S server files
+- SM-RIPExt version recorded in the image so updates can be tracked
+- CI: bumped to current GitHub Actions majors (checkout v7, Docker actions v4/v6/v7, dockerhub-description v5, all on Node 24) and always pull the latest base image
+
+---
+
 ## 1.0.2
 
 ### Changes

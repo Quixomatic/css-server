@@ -144,6 +144,29 @@ initialize_volumes() {
     log_info "Volume initialization complete"
 }
 
+# ============================================
+# ENGINE FILE SYNC
+# ============================================
+# A mounted addons/ volume keeps whatever MetaMod/SourceMod build it was first
+# populated with, so image updates would never reach it. On start, copy the
+# image's engine files (binaries, extensions, gamedata) over the volume - but
+# only when the image's build is NEWER, so in-place updates made with
+# `css-update` are never rolled back. Plugins, configs and data are untouched.
+# Set CSS_SYNC_ADDONS=0 to disable.
+
+sync_engine_files() {
+    if [ "${CSS_SYNC_ADDONS:-1}" = "0" ]; then
+        log_info "Engine file sync disabled (CSS_SYNC_ADDONS=0)"
+        return 0
+    fi
+
+    if command -v css-update >/dev/null 2>&1; then
+        css-update sync-image || log_warn "Engine file sync failed - starting with existing files"
+    else
+        log_warn "css-update not found in image - skipping engine file sync"
+    fi
+}
+
 # Generate dynamic configuration from environment variables
 # Only writes settings that are explicitly set - doesn't override server.cfg with defaults
 generate_env_config() {
@@ -320,6 +343,7 @@ print_banner() {
 main() {
     print_banner
     initialize_volumes
+    sync_engine_files
     verify_installation
     ensure_ban_files
     ensure_custom_config
