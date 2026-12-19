@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+### Changes
+- Rebuild with the latest SourceMod 1.12 (git7267) and CS:S dedicated server files from Steam
+- Docker Hub mirror no longer fails on a flaky GHCR login (the image is public, so the pull falls back to anonymous)
+
+---
+
 ## 1.1.1
 
 ### Fixes
