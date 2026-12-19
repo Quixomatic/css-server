@@ -145,6 +145,8 @@ RUN echo '"Plugin"' > /home/steam/css/cstrike/addons/metamod.vdf && \
 # Copy configuration files
 COPY --chown=steam:steam dist/cstrike/cfg/ /home/steam/css/cstrike/cfg/
 COPY --chown=steam:steam dist/cstrike/addons/sourcemod/configs/ /home/steam/css/cstrike/addons/sourcemod/configs/
+# Gamedata overrides (gamedata/<name>.games/custom/) - e.g. CS:S linux64 team score offsets for the Dec 15, 2026 update
+COPY --chown=steam:steam dist/cstrike/addons/sourcemod/gamedata/ /home/steam/css/cstrike/addons/sourcemod/gamedata/
 COPY --chown=steam:steam dist/cstrike/addons/metamod.vdf /home/steam/css/cstrike/addons/metamod.vdf
 
 # Create backup of default files for volume initialization

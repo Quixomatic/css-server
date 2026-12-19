@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.3
+
+### Fixes
+- **CS:S 64-bit crash after the Dec 15, 2026 update**: ships a SourceMod gamedata override (`gamedata/sm-cstrike.games/custom/game.css.linux64-fix.txt`) with corrected linux64 `CTTeamScoreOffset`/`TTeamScoreOffset` (35/53). SourceMod's fix only updated 32-bit Linux, so any plugin calling `CS_SetTeamScore`/`CS_GetTeamScore` (e.g. Soccer Mod on round start) crashed the server. Verified against the new `server_srv.so` (`CCSGameRules::CheckWinLimit` disassembly)
+
+### Changes
+- Startup sync / `css-update sync-image` now always installs the image's `gamedata/*/custom/` overrides, so existing `addons/` volumes get gamedata fixes too. Your own custom gamedata files are left alone
+
+---
+
 ## 1.1.2
 
 ### Changes

@@ -1,0 +1,30 @@
+/**
+ * Fix for the CS:S December 15, 2026 update (server version 11345315) on 64-bit Linux.
+ *
+ * SourceMod PR #2653 updated these offsets for 32-bit Linux only. On linux64 the old values (37/57)
+ * point into the middle of instructions in CCSGameRules::CheckWinLimit, so CS_SetTeamScore /
+ * CS_GetTeamScore read a garbage field offset and crash the server.
+ *
+ * Verified against the new server_srv.so:
+ *   CheckWinLimit+32: movsx ecx, word ptr [rdi+0x2d8]  (CT wins, disp32 at +35)
+ *   CheckWinLimit+50: movsx ecx, word ptr [rbx+0x2da]  (T wins,  disp32 at +53)
+ *
+ * Delete this file once SourceMod ships corrected linux64 values.
+ */
+"Games"
+{
+	"cstrike"
+	{
+		"Offsets"
+		{
+			"CTTeamScoreOffset"
+			{
+				"linux64"	"35"
+			}
+			"TTeamScoreOffset"
+			{
+				"linux64"	"53"
+			}
+		}
+	}
+}

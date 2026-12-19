@@ -309,6 +309,20 @@ sync_image() {
     else
         info "SM-RIPExt ${have:-unknown} (image: ${img:-none}) - kept"
     fi
+
+    # Gamedata overrides shipped with the image (gamedata/<name>.games/custom/*) - always installed so
+    # existing volumes pick up fixes too. Same-named files are replaced; your own custom files are kept.
+    local cf rel
+    while IFS= read -r cf; do
+        rel="${cf#$src/}"
+        if ! cmp -s "$cf" "$ADDONS/$rel"; then
+            if mkdir -p "$(dirname "$ADDONS/$rel")" && cp -f "$cf" "$ADDONS/$rel"; then
+                info "Installed gamedata override: $rel"
+            else
+                warn "Could not install gamedata override: $rel"
+            fi
+        fi
+    done < <(find "$src/sourcemod/gamedata" -path '*/custom/*' -type f 2>/dev/null)
 }
 
 show_status() {
